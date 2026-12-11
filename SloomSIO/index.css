@@ -1,0 +1,334 @@
+/* Reset simple */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Couleurs inspirées du logo Sloom */
+  --sloom-pink: #f08ab3;
+  --sloom-pink-dark: #d96f9d;
+  --sloom-pink-light: #fdeff4;
+  --sloom-white: #ffffff;
+  --sloom-ink: #3b2c33;
+  --sloom-ink-soft: #6a5a62;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--sloom-ink);
+  min-height: 100vh;
+  background: var(--sloom-pink-light);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Logo en haut à gauche */
+body > a.logo,
+body > a:first-of-type {
+  position: absolute;
+  top: 20px;
+  left: 40px;
+  width: 150px;
+  height: 70px;
+  background: url("Embeds/Logo Sloom.png") left center/contain no-repeat;
+  z-index: 10;
+}
+
+/* Menu de navigation */
+.menu,
+body > .container {
+  width: 100%;
+  max-width: 100%;
+  padding: 30px 40px 10px;
+}
+
+.menu nav ul,
+.container nav ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 35px;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+}
+
+.menu nav ul li a,
+.container nav ul li a {
+  text-decoration: none;
+  color: var(--sloom-ink);
+  font-size: 16px;
+  font-weight: 500;
+  padding-bottom: 4px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+  border-bottom: 2px solid transparent;
+}
+
+.menu nav ul li a:hover,
+.container nav ul li a:hover {
+  color: var(--sloom-pink-dark);
+  border-bottom-color: var(--sloom-pink);
+}
+
+/* Contenu principal */
+.content {
+  flex: 1;
+  width: min(1100px, 92%);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 60px 20px 50px;
+  min-height: 70vh;
+  gap: 18px;
+}
+
+.content h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 64px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: var(--sloom-ink);
+}
+
+.content h2 {
+  font-size: 30px;
+  font-weight: 600;
+  max-width: 850px;
+  line-height: 1.4;
+  margin-bottom: 10px;
+  color: var(--sloom-ink);
+}
+
+.content h4 {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--sloom-ink);
+  margin-bottom: 8px;
+}
+
+.content p {
+  font-size: 17px;
+  line-height: 1.7;
+  max-width: 850px;
+  color: var(--sloom-ink-soft);
+}
+
+/* Accueil : mise en page 2 colonnes (texte / image) */
+body.home .content.home-hero {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 40px;
+  text-align: left;
+  min-height: calc(100vh - 180px);
+}
+
+body.home .hero-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+body.home .content h1,
+body.home .content h2,
+body.home .content p {
+  max-width: 650px;
+}
+
+body.home .hero-image img {
+  width: 100%;
+  height: min(70vh, 620px);
+  object-fit: cover;
+  border-radius: 14px;
+  display: block;
+  box-shadow: 0 12px 30px rgba(59, 35, 47, 0.15);
+  border: 4px solid var(--sloom-white);
+}
+
+/* Bouton principal */
+.content button,
+.content .btn-sloom {
+  display: inline-block;
+  background-color: var(--sloom-pink);
+  color: var(--sloom-white);
+  border: none;
+  padding: 14px 34px;
+  font-size: 18px;
+  font-weight: 600;
+  border-radius: 4px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  margin-top: 10px;
+}
+
+.content button:hover,
+.content .btn-sloom:hover {
+  background-color: var(--sloom-pink-dark);
+  transform: translateY(-2px);
+  color: var(--sloom-white);
+}
+
+/* Cartes / blocs des pages internes */
+.event,
+.standard,
+.special {
+  width: min(800px, 100%);
+  background: var(--sloom-white);
+  color: var(--sloom-ink);
+  border-radius: 10px;
+  padding: 24px;
+  text-align: left;
+  box-shadow: 0 8px 24px rgba(59, 35, 47, 0.1);
+  border-top: 4px solid var(--sloom-pink);
+}
+
+.event h4,
+.standard h4,
+.special h4 {
+  color: var(--sloom-ink);
+  margin-top: 10px;
+}
+
+.event p,
+.standard p,
+.special p,
+.standard li,
+.special li {
+  color: var(--sloom-ink-soft);
+  max-width: none;
+}
+
+.event .date {
+  display: inline-block;
+  font-size: 14px;
+  color: var(--sloom-pink-dark);
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.event a,
+.special a {
+  color: var(--sloom-pink-dark);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.event a:hover,
+.special a:hover {
+  text-decoration: underline;
+  color: var(--sloom-pink);
+}
+
+/* Image des événements */
+.vignette {
+  width: 100%;
+  max-height: 280px;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+  margin-bottom: 12px;
+}
+
+/* Listes dans les pages salles */
+.standard ul,
+.special ul {
+  margin: 10px 0 0 20px;
+  line-height: 1.8;
+}
+
+/* Mise en page salles (2 colonnes) */
+.rooms-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  width: 100%;
+  align-items: stretch;
+}
+
+.rooms-grid .standard,
+.rooms-grid .special {
+  width: 100%;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 20px;
+  font-size: 14px;
+  color: var(--sloom-ink-soft);
+  background: transparent;
+}
+
+footer p {
+  margin: 0;
+  color: var(--sloom-ink-soft);
+}
+
+/* Adaptation mobile */
+@media (max-width: 768px) {
+  body > a.logo,
+  body > a:first-of-type {
+    position: static;
+    display: block;
+    margin: 20px auto 0;
+    width: 140px;
+    height: 60px;
+    background-position: center;
+  }
+
+  .menu,
+  body > .container {
+    padding: 15px 16px 10px;
+  }
+
+  .menu nav ul,
+  .container nav ul {
+    gap: 14px 18px;
+  }
+
+  .content {
+    padding: 35px 10px 40px;
+    min-height: auto;
+  }
+
+  .content h1 {
+    font-size: 42px;
+  }
+
+  .content h2 {
+    font-size: 24px;
+  }
+
+  .content p {
+    font-size: 16px;
+  }
+
+  body.home .content.home-hero {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    text-align: left;
+    min-height: auto;
+  }
+
+  body.home .hero-image img {
+    height: 320px;
+  }
+
+  .event,
+  .standard,
+  .special {
+    padding: 18px;
+  }
+
+  .rooms-grid {
+    grid-template-columns: 1fr;
+  }
+}
